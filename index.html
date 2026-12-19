@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kdp-bleed-preflight — Free Amazon KDP Paperback Trim, Bleed &amp; Spine Calculator</title>
+  <meta name="description" content="Open-source (MIT) Amazon KDP paperback trim, 3-side bleed, 5-tier mirrored gutter, cover spine calculator, and local read-only PDF page-box inspector. Zero uploads, zero cookies." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181b'/%3E%3Crect x='6' y='5' width='20' height='22' rx='2' fill='none' stroke='%23faf8f4' stroke-width='2'/%3E%3Cline x1='11' y1='5' x2='11' y2='27' stroke='%230f766e' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <h1>kdp-bleed-preflight</h1>
+        <p>Amazon KDP US paperback spec calculator &amp; read-only local PDF page-box inspector. Zero uploads, zero cookies, MIT licensed.</p>
+      </div>
+      <div class="badges">
+        <span class="badge accent">MIT · 0 Uploads</span>
+        <a class="badge" href="https://github.com/lsustc/kdp-bleed-preflight" target="_blank" rel="noopener">GitHub CLI ↗</a>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Book specifications input">
+      <h2>1. Configure KDP Paperback Parameters</h2>
+      <div class="controls">
+        <div class="field">
+          <label for="trimSelect">Trim Size (16 US Paperback)</label>
+          <select id="trimSelect"></select>
+        </div>
+        <div class="field">
+          <label for="paperSelect">Paper &amp; Ink</label>
+          <select id="paperSelect"></select>
+        </div>
+        <div class="field">
+          <label for="pagesInput">Page Count</label>
+          <input id="pagesInput" type="number" min="1" max="900" value="120" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label>Interior Bleed</label>
+          <div class="toggle-row" role="group" aria-label="Bleed mode">
+            <button id="btnNoBleed" type="button" class="toggle-btn">No Bleed</button>
+            <button id="btnBleed" type="button" class="toggle-btn active">3-Side Bleed</button>
+          </div>
+        </div>
+      </div>
+      <div class="presets">
+        <span>Quick page tiers:</span>
+        <button type="button" class="chip" data-pages="24">24p</button>
+        <button type="button" class="chip" data-pages="79">79p (spine text)</button>
+        <button type="button" class="chip" data-pages="151">151p (0.5&quot; gutter)</button>
+        <button type="button" class="chip" data-pages="301">301p (0.625&quot;)</button>
+        <button type="button" class="chip" data-pages="590">590p</button>
+      </div>
+      <div id="validationBox"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>2. Interior PDF Specification <span id="bleedPill" class="badge">3-Side Bleed</span></h2>
+        <div id="interiorKv" class="kv-list"></div>
+        <div id="interiorSvg" class="svg-box" aria-label="Mirrored interior margin diagram"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Cover Full-Wrap &amp; Spine <span id="spinePill" class="badge">79p+ Text OK</span></h2>
+        <div id="coverKv" class="kv-list"></div>
+        <div id="coverSvg" class="svg-box" aria-label="Cover full-wrap blueprint"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>4. Copy Exact Spec &amp; Typesetting Snippets</h2>
+      <p class="sub">Paste directly into Typst, LaTeX, or your book spec checklist. Zero crop marks allowed on KDP uploads.</p>
+      <div class="actions">
+        <button id="copyPlainBtn" type="button" class="btn">Copy Spec Sheet</button>
+        <button id="copyTypstBtn" type="button" class="btn sec">Copy Typst Snippet</button>
+        <button id="copyLatexBtn" type="button" class="btn sec">Copy LaTeX geometry</button>
+        <span id="copyStatus" class="copy-msg" aria-live="polite"></span>
+      </div>
+      <pre id="cliSnippet" class="cli-pre"></pre>
+    </section>
+
+    <section class="card">
+      <h2>5. Local Read-Only PDF Box Preflight</h2>
+      <p class="sub">Inspects every page's MediaBox, CropBox, TrimBox, and BleedBox locally in your browser against the selected KDP target. Never uploads or modifies files.</p>
+      <div id="dropzone" class="dropzone">
+        <p style="margin:0 0 10px;font-size:0.9rem;">Drop an interior <strong>.pdf</strong> here or pick a file to check page count &amp; dimensions.</p>
+        <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" />
+        <div class="actions" style="justify-content:center;margin-top:0;">
+          <button id="pickPdfBtn" type="button" class="btn">Choose Local PDF</button>
+          <button id="samplePdfBtn" type="button" class="btn sec">Try Built-In Rejected Sample (24p 8.5&times;8.5)</button>
+        </div>
+      </div>
+      <div id="pdfResults" class="pdf-results"></div>
+    </section>
+
+    <section id="handoffCard" class="card handoff">
+      <h2>Need to Repair a Rejected Interior PDF?</h2>
+      <p>
+        <strong>kdp-bleed-preflight</strong> is strictly read-only and never edits PDFs. If your interior PDF failed KDP bleed, mirrored gutter, or Live Element Margin checks and you don't want to re-export from Canva, Word, or InDesign, <strong>TrimGuard KDP</strong> runs locally in your browser (zero uploads, zero cookies) using lossless Form XObject resizing—free full-book preflight and free 5-page fixed PDF export before paying ($9.90 for 3 books / $29.00 lifetime). It also includes a separate free 300 DPI cover spine reference PNG template (visual guide only, not a cover PDF editor).
+      </p>
+      <div class="actions">
+        <a class="btn cta" href="https://trimguard.deepfundai.com/?utm_source=dir" target="_blank" rel="noopener">Open TrimGuard KDP (Free Scan + 5-Page Export) ↗</a>
+        <a class="btn sec" href="https://github.com/lsustc/kdp-bleed-preflight" target="_blank" rel="noopener">Install Python CLI (MIT) ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>MIT License</strong> · Independent open-source tool, not affiliated with Amazon KDP.</div>
+      <div>Covers US Amazon KDP Paperback specifications (16 trim sizes, 4 paper types; does not cover Hardcover). Always verify final print files in Amazon's official KDP Print Previewer before publishing.</div>
+    </footer>
+  </main>
+
+  <script src="kdp-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
