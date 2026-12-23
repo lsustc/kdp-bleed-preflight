@@ -25,7 +25,7 @@ from kdp_rules import (
 )
 from pdf_boxes import inspect_pdf_file
 
-TRIMGUARD_URL = "https://trimguard.deepfundai.com/?utm_source=dir"
+TRIMGUARD_URL = "https://trimguard.deepfundai.com/?sample=bleed&utm_source=github"
 
 
 def _diagnose_size_mismatch(actual_w_pt: float, actual_h_pt: float, spec: Dict[str, Any]) -> str:

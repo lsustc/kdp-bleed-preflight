@@ -158,7 +158,7 @@ class TestPdfPreflightAndCli(unittest.TestCase):
             self.assertEqual(bad_pages, [12, 19])
             self.assertIn("Missing 3-side bleed", data["mismatched_pages"][0]["hint"])
             self.assertIn("4-side bleed", data["mismatched_pages"][1]["hint"])
-            self.assertEqual(data["repair_option"]["url"], "https://trimguard.deepfundai.com/?utm_source=dir")
+            self.assertEqual(data["repair_option"]["url"], "https://trimguard.deepfundai.com/?sample=bleed&utm_source=github")
 
     def test_inherited_mediabox_rotate_and_objstm(self) -> None:
         # 6x9 no-bleed = 432x648 pt; page 2 has Rotate 90 so effective dims swap to 648x432

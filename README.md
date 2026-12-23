@@ -3,6 +3,7 @@
 Zero-dependency **Amazon KDP US Paperback** specification calculator and **read-only** PDF page-box preflight tool (Python CLI + static browser calculator).
 
 - **Live calculator (zero login, zero uploads, zero cookies)**: https://lsustc.github.io/kdp-bleed-preflight/
+- **Field guide (why 8.5x8.5" KDP PDFs throw 120 bleed/margin errors)**: https://gist.github.com/lsustc/b07835f3faa53a47fa5d67112c8592b4
 - **License**: MIT
 - **Scope**: Read-only spec calculation and PDF `MediaBox` / `CropBox` / `TrimBox` / `BleedBox` inspection for **US KDP Paperback** interiors and covers (does not cover Hardcover).
 
@@ -53,4 +54,4 @@ python -m unittest discover -s tests -v
 
 ## Need to repair a rejected interior PDF?
 
-This repository is strictly **read-only** and intentionally does not rewrite PDFs. If your interior PDF fails bleed, gutter, or Live Element Margin checks and you do not want to re-layout in your source editor, [TrimGuard KDP](https://trimguard.deepfundai.com/?utm_source=dir) runs locally in the browser (zero uploads, zero cookies) using lossless PDF Form XObject transforms—with free full-book preflight and free 5-page fixed PDF export before paying, plus a separate free 300 DPI cover spine reference PNG template (a visual guide only, not a cover PDF editor).
+This repository is strictly **read-only** and intentionally does not rewrite PDFs. If your interior PDF fails bleed, gutter, or Live Element Margin checks and you do not want to re-layout in your source editor, [TrimGuard KDP](https://trimguard.deepfundai.com/?sample=bleed&utm_source=github) runs locally in the browser (zero uploads, zero cookies) using lossless PDF Form XObject transforms—with free full-book preflight and free 5-page fixed PDF export before paying, plus a separate free 300 DPI cover spine reference PNG template (a visual guide only, not a cover PDF editor).
